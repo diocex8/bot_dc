@@ -74,6 +74,14 @@ El servidor es joven (4 usuarios en línea, canales básicos). El dueño quiere 
 | D-05 | Memoria = ventana reciente + resumen | Coste y latencia acotados |
 | D-06 | Solo responde cuando se le invoca | Control de coste y spam |
 | D-07 | Documentación tipo `kb/` (raw → wiki → output) | Memoria del proyecto y menos repetición de errores |
+| D-08 | Stack: Node 24 + TypeScript + discord.js | Ecosistema Discord, tipos y reutilización para el panel web |
+| D-09 | Memoria de escena compartida (canal + personaje) + capa personal (usuario + personaje) | Todos ven la misma escena, pero cada jugador tiene su vínculo privado con el personaje |
+| D-10 | Identidad de persona por ID de Discord en `/rol`; el tupper solo aporta el nombre visible | Los mensajes de webhook (Tupperbox) no exponen el ID real del autor |
+| D-11 | Personajes creados por el dueño en v1, con `propietario_id` para escalar a personajes de jugador | Permite abrir la creación sin migrar el esquema |
+| D-12 | Narrativa libre, sin dados ni atributos | Menos esquema y menos código; los dados entran después si se piden |
+| D-13 | Modelos gratuitos con adaptador y fallback | Sin presupuesto; hay que asumir límites de cuota y latencia |
+| D-14 | Avatares en `assets/personajes/` | Sin dependencia de URLs externas |
+| D-15 | Guild de pruebas separada | Probar webhooks y comandos sin riesgo en el servidor real |
 
 ## 8. Cómo funciona (flujo)
 
@@ -88,9 +96,47 @@ El servidor es joven (4 usuarios en línea, canales básicos). El dueño quiere 
 
 ## 9. Datos
 
-- `personajes`: índice de fichas (slug, nombre, avatar, activo).
-- `conversaciones`: usuario + personaje + canal, con resumen.
-- `mensajes`: ventana reciente, con índice por conversación y fecha.
+### 9.1 Límite técnico de Tupperbox (importante)
+
+Los mensajes de Tupperbox llegan como **webhooks**: Discord no expone el ID real de la persona que los envió. Por eso "reconocer a la persona por su tupper" no es fiable ni seguro (cualquiera puede crear un webhook con el mismo nombre).
+
+- **Identidad de persona:** el ID de Discord que viaja en `/rol`. Es la única fuente confiable.
+- **Identidad visible del personaje:** el nombre/avatar del tupper o del webhook.
+- **Vínculo opcional:** `/personaje vincular-tupper <nombre>` asocia un nombre de tupper a una ficha, pero se documenta como frágil y solo estético.
+
+### 9.2 Modelo
+
+```sql
+personajes (
+  id, slug UNIQUE, nombre, avatar_path, tupper_nombre,
+  propietario_id TEXT NULL,   -- NULL = personaje global del servidor
+  activo, creado_en, actualizado_en
+)
+
+escenas (                     -- memoria compartida de la mesa
+  id, guild_id, canal_id, personaje_id,
+  resumen TEXT, actualizado_en,
+  UNIQUE (guild_id, canal_id, personaje_id)
+)
+
+mensajes_escena (
+  id, escena_id, autor_id TEXT,        -- ID de Discord (de /rol)
+  autor_tupper TEXT NULL,              -- nombre visible si habló con tupper
+  rol TEXT CHECK (rol IN ('jugador','personaje')),
+  contenido TEXT, creado_en
+)
+
+memorias_personales (         -- capa privada de cada jugador con el personaje
+  id, guild_id, usuario_id, personaje_id,
+  hechos_importantes TEXT,    -- curado por el usuario
+  resumen TEXT,               -- generado automáticamente
+  actualizado_en,
+  UNIQUE (guild_id, usuario_id, personaje_id)
+)
+```
+
+- `mensajes_escena` se poda a 30 días; el `resumen` de escena se actualiza al crecer.
+- `hechos_importantes` persiste hasta que el usuario lo borre.
 - Configuración de canales/roles en YAML, no en SQL.
 
 ## 10. Seguridad
@@ -102,14 +148,24 @@ El servidor es joven (4 usuarios en línea, canales básicos). El dueño quiere 
 - Memoria borrable por el usuario (`/memoria borrar`).
 - Logs sin PII ni contenido privado.
 
-## 11. Lo que queda por decidir (dueño)
+## 11. Decisiones cerradas y pendientes
 
-- **Stack:** Node/TypeScript (recomendado) vs Python.
-- **Proveedor de LLM:** Gemini, OpenAI, Anthropic u otro; modelo y presupuesto mensual.
-- **Hosting:** PC, VPS o PaaS; ¿24/7?
-- **Contenido:** SFW por defecto; ¿canales NSFW con edad restringida?
-- **Personajes:** cuántos para la primera versión y quién escribe las fichas.
-- **Comandos:** nombres definitivos.
+### Cerradas (2026-12-14)
+- Stack: Node 24 + TypeScript + discord.js.
+- Memoria: escena compartida (canal + personaje) + capa personal (usuario + personaje).
+- Entrada: `/rol` con el texto en el comando (sin intent privilegiado).
+- Personajes: los crea el dueño en v1; el esquema ya admite propietarios.
+- Narrativa libre, sin dados.
+- Modelos gratuitos; sin presupuesto por ahora.
+- Retención: 30 días de escena; memoria importante curada por el usuario.
+- Avatares locales; guild de pruebas separada.
+
+### Pendientes (no bloquean M0)
+- **Proveedor gratuito de LLM:** Gemini free tier, Groq u OpenRouter; se decide en M3.
+- **Hosting 24/7:** PC del dueño o VPS gratuito; se decide en M3.
+- **Política de contenido:** SFW por defecto; canales NSFW con edad restringida (M5).
+- **Personajes iniciales:** cuántos y sus fichas (M2).
+- **Nombres definitivos de comandos** (M2).
 
 ## 12. Qué queda en manos del constructor
 
@@ -121,4 +177,4 @@ El servidor es joven (4 usuarios en línea, canales básicos). El dueño quiere 
 
 ## 13. Criterio de aprobación
 
-El dueño aprueba este documento, elige el stack y responde las decisiones de §11 que bloquean `M0`. Después se escribe el plan de implementación y se crea la rama `feat/m0-fundacion`.
+El dueño aprueba este documento. Las decisiones de §11 están cerradas; el proveedor gratuito de LLM y el hosting se fijan en `M3`. Al aprobar, se crea la rama `feat/m0-fundacion` y se ejecuta el plan de `M0`.

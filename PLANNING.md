@@ -31,7 +31,7 @@ Construir un bot que haga que el rol se sienta vivo:
 
 ## 2. Stack
 
-| Capa | Propuesta | Por qué |
+| Capa | Elegido | Por qué |
 |---|---|---|
 | Runtime | **Node.js 24 + TypeScript** | Ecosistema Discord más maduro; tipos; mismo lenguaje para el futuro panel web. |
 | Librería Discord | **discord.js v14** | Slash commands, webhooks, componentes y permisos bien soportados. |
@@ -41,7 +41,7 @@ Construir un bot que haga que el rol se sienta vivo:
 | LLM | **Adaptador propio** (proveedor por definir) | Permite cambiar de proveedor sin tocar el dominio. |
 | Config | **YAML versionado** | Personajes, canales y roles editables sin código. |
 
-> **Alternativa Python:** `discord.py` + pytest + ruff. Se elige Node/TS por ecosistema Discord y por el panel web futuro. **Pendiente de confirmación del dueño.**
+> **Decisión cerrada (2026-12-14):** Node/TypeScript. La alternativa Python se descartó por el ecosistema Discord y por el panel web futuro.
 
 ---
 
@@ -74,45 +74,16 @@ Comandos (slash)  ──▶  Casos de uso  ──▶  Dominio (personaje, escena
 
 ---
 
-## 4. Modelo de datos (borrador)
+## 4. Modelo de datos
 
-```sql
--- Personajes (la ficha vive en YAML; aquí solo el índice y el estado)
-CREATE TABLE personajes (
-  id            INTEGER PRIMARY KEY,
-  slug          TEXT NOT NULL UNIQUE,
-  nombre        TEXT NOT NULL,
-  avatar_url    TEXT,
-  activo        INTEGER NOT NULL DEFAULT 1,
-  creado_en     TEXT NOT NULL,
-  actualizado_en TEXT NOT NULL
-);
+El esquema completo y el límite técnico de Tupperbox están en `kb/raw/2026-12-14-diseno-maestro-bot-rol.md` §9. Resumen:
 
--- Conversaciones por usuario + personaje + canal
-CREATE TABLE conversaciones (
-  id            INTEGER PRIMARY KEY,
-  usuario_id    TEXT NOT NULL,
-  personaje_id  INTEGER NOT NULL REFERENCES personajes(id),
-  canal_id      TEXT NOT NULL,
-  resumen       TEXT,
-  actualizado_en TEXT NOT NULL,
-  UNIQUE (usuario_id, personaje_id, canal_id)
-);
+- `personajes`: ficha indexada (slug, nombre, avatar, `propietario_id`, activo).
+- `escenas`: memoria compartida por `guild + canal + personaje`, con resumen.
+- `mensajes_escena`: ventana reciente; `autor_id` es el ID de Discord que invocó `/rol`.
+- `memorias_personales`: capa privada por `usuario + personaje` (`hechos_importantes` + `resumen`).
 
--- Mensajes (ventana reciente; el contenido es dato sensible)
-CREATE TABLE mensajes (
-  id              INTEGER PRIMARY KEY,
-  conversacion_id INTEGER NOT NULL REFERENCES conversaciones(id) ON DELETE CASCADE,
-  rol             TEXT NOT NULL CHECK (rol IN ('usuario','personaje')),
-  contenido       TEXT NOT NULL,
-  creado_en       TEXT NOT NULL
-);
-
-CREATE INDEX idx_mensajes_conversacion ON mensajes(conversacion_id, creado_en);
-CREATE INDEX idx_conversaciones_usuario ON conversaciones(usuario_id);
-```
-
-> El cifrado en reposo se decide en `M4` según el nivel de sensibilidad. Si se guarda contenido privado, se cifra y se documenta la clave.
+> Los mensajes de Tupperbox son webhooks y **no exponen el ID real del autor**. La identidad de persona sale de `/rol`; el tupper solo aporta el nombre visible.
 
 ---
 
@@ -146,11 +117,22 @@ CREATE INDEX idx_conversaciones_usuario ON conversaciones(usuario_id);
 
 ---
 
-## 7. Decisiones abiertas
+## 7. Decisiones
 
-- [ ] **D-01 Stack:** Node/TypeScript (propuesta) vs Python.
-- [ ] **D-02 Proveedor de LLM:** Gemini, OpenAI, Anthropic u otro; modelo y presupuesto.
-- [ ] **D-03 Hosting:** PC del dueño, VPS o PaaS; requisito 24/7.
-- [ ] **D-04 Política de contenido:** SFW por defecto, canales NSFW con edad restringida.
-- [ ] **D-05 Personajes iniciales:** cuántos y quién escribe las fichas.
-- [ ] **D-06 Comandos:** nombres definitivos en español.
+### Cerradas (2026-12-14)
+- [x] **D-01 Stack:** Node 24 + TypeScript + discord.js.
+- [x] **D-02 Memoria:** escena compartida (canal + personaje) + capa personal (usuario + personaje).
+- [x] **D-03 Entrada:** `/rol` con texto en el comando; sin intent privilegiado.
+- [x] **D-04 Personajes:** los crea el dueño en v1; esquema preparado para propietarios.
+- [x] **D-05 Narrativa libre:** sin dados ni atributos.
+- [x] **D-06 LLM gratis:** adaptador con fallback; proveedor en M3.
+- [x] **D-07 Retención:** 30 días de escena; memoria importante curada por el usuario.
+- [x] **D-08 Avatares:** locales en `assets/personajes/`.
+- [x] **D-09 Pruebas:** guild de test separada.
+
+### Pendientes (no bloquean M0)
+- [ ] **D-10 Proveedor gratuito de LLM:** Gemini free tier, Groq u OpenRouter (M3).
+- [ ] **D-11 Hosting 24/7:** PC del dueño o VPS gratuito (M3).
+- [ ] **D-12 Política de contenido:** SFW/NSFW y edad (M5).
+- [ ] **D-13 Personajes iniciales y fichas (M2).**
+- [ ] **D-14 Nombres definitivos de comandos (M2).**
