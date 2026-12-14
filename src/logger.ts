@@ -14,6 +14,13 @@ interface EstadoRedaccion {
   vistos: WeakSet<object>;
 }
 
+interface EntradaLog {
+  nivel: NivelLog;
+  mensaje: string;
+  contexto: Record<string, unknown> | undefined;
+  salida: (linea: string) => void;
+}
+
 const PESO_NIVEL: Record<NivelLog, number> = { debug: 0, info: 1, warn: 2, error: 3 };
 const FRAGMENTOS_SENSIBLES = ["token", "secret", "key", "authorization", "cookie", "password"];
 const EXCEPCIONES_METRICAS = new Set(["tokens_entrada", "tokens_salida", "token_count"]);
@@ -85,12 +92,7 @@ export function redactar(valor: unknown, profundidad = 0): unknown {
   return redactarInterno(valor, { profundidad, vistos: new WeakSet<object>() });
 }
 
-function emitirLog(
-  nivel: NivelLog,
-  mensaje: string,
-  contexto: Record<string, unknown> | undefined,
-  salida: (linea: string) => void,
-): void {
+function emitirLog({ nivel, mensaje, contexto, salida }: EntradaLog): void {
   const contextoRedactado = contexto ? (redactar(contexto) as Record<string, unknown>) : {};
   const registro = {
     ...contextoRedactado,
@@ -107,7 +109,7 @@ export function crearLogger(
 ): Logger {
   const registrar = (nivel: NivelLog, mensaje: string, contexto?: Record<string, unknown>) => {
     if (PESO_NIVEL[nivel] < PESO_NIVEL[nivelMinimo]) return;
-    emitirLog(nivel, mensaje, contexto, salida);
+    emitirLog({ nivel, mensaje, contexto, salida });
   };
 
   return {
