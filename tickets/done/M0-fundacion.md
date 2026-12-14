@@ -29,7 +29,7 @@ Dejar el proyecto listo para construir: repositorio conectado, documentación vi
 
 ## Criterios de aceptación
 
-- [ ] El bot conecta con el token del `.env` y `/ping` responde de forma efímera en la guild de pruebas *(pendiente de configurar `.env` por el dueño)*.
+- [x] El bot conecta con el token del `.env` y `/ping` responde de forma efímera en la guild de pruebas (`NPR#9910`, `Pong. Latencia: 0 ms`).
 - [x] `npm run typecheck && npm run lint && npm test` termina con código 0 y sin warnings.
 - [x] `.env` no está versionado; `.env.example` sí.
 - [x] `AGENTS.md` y `README.md` actualizados con los comandos reales.
@@ -46,5 +46,5 @@ Dejar el proyecto listo para construir: repositorio conectado, documentación vi
 - Rama: `feature/m0-fundacion`
 - Commit: ver `git log` de merge en `main` (`Merge branch 'feature/m0-fundacion' into main`)
 - Tests: `npm run typecheck`, `npm run lint` (23 archivos, 0 errores), `npm test` (9 archivos, 32 tests en verde), `npm audit --omit=dev` (0 vulnerabilidades)
-- Smoke test: pendiente de `.env` con `DISCORD_TOKEN` y `DISCORD_GUILD_ID`
+- Smoke test: aprobado en guild `1582178732129386599` (`NPR#9910`, `Comandos registrados`, `Bot conectado`, `/ping` -> `Pong. Latencia: 0 ms` efimero)
 - Entregable kb: `kb/output/2026-12-14-sesion-m0.md`

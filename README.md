@@ -2,7 +2,7 @@
 
 Bot de roleplay con IA para un servidor de Discord en español. Convive con **Tupperbox** (personajes), **UnbelievaBoat** (economía) y **Zira** (roles): no los reemplaza.
 
-> **Estado:** `M0` completado y verificado localmente (tests, tipos, lint y `npm audit` en verde). Smoke test en vivo pendiente de token en `.env`; siguiente fase: `M1` (estructura del servidor).
+> **Estado:** `M0` completado y verificado localmente y en vivo (`NPR#9910`, `/ping`); siguiente fase: `M1` (estructura del servidor).
 
 ## Qué hace (objetivo)
 

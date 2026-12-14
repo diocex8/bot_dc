@@ -1,7 +1,7 @@
 # 🗂️ INDEX — Wikipedia interna (empezar siempre aquí)
 
 > Mapa de todo el conocimiento validado del proyecto **Bot de Rol · Discord**.
-> **Última entrega:** [[output/2026-12-14-sesion-m0]] — `M0` implementado y verificado localmente (32 tests, `typecheck`, `lint` y `npm audit` en verde; smoke test pendiente de `.env`).
+> **Última entrega:** [[output/2026-12-14-sesion-m0]] — `M0` implementado y verificado localmente y en vivo (`NPR#9910`, `/ping` efímero y 32 tests en verde).
 > **Regla obligatoria para IAs:** leer este índice, `[[wiki/errores-conocidos]]` y el último entregable de `kb/output/` antes de tocar cualquier archivo de código.
 
 ## Entradas de wiki validadas
@@ -10,9 +10,9 @@
 - [[wiki/reglas-prompting]] — Reglas de prompting para agentes y para el prompt de personaje en tiempo de ejecución.
 
 ## Estado actual del proyecto
-- **Fase:** `M0` completado localmente (`feature/m0-fundacion`); siguiente fase: `M1` — estructura del servidor.
-- **Verificación actual:** `npm run typecheck`, `npm run lint`, `npm test` (9 archivos, 32 tests) y `npm audit --omit=dev` en verde. Smoke test en vivo pendiente de configurar `.env`.
-- **Próximo paso:** definir `docs/requisitos-m1.md` con el dueño y ejecutar el smoke test de `/ping` al tener `.env`.
+- **Fase:** `M0` completado y verificado al 100 %; siguiente fase: `M1` — estructura del servidor.
+- **Verificación actual:** `npm run typecheck`, `npm run lint`, `npm test` (9 archivos, 32 tests), `npm audit --omit=dev` y smoke test en vivo (`NPR#9910`, `/ping`) en verde.
+- **Próximo paso:** implementar `M1` en `feature/m1-estructura-servidor`.
 
 ## Material crudo
 - [[raw/2026-12-14-auditoria-inicial]] — Hallazgos, correcciones y decisiones de limpieza de la rama `chore/higiene-docs-skills`.
