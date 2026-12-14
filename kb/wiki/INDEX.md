@@ -1,7 +1,7 @@
 # 🗂️ INDEX — Wikipedia interna (empezar siempre aquí)
 
 > Mapa de todo el conocimiento validado del proyecto **Bot de Rol · Discord**.
-> **Última entrega:** _pendiente_ (fase de diseño).
+> **Última entrega:** [[output/2026-12-14-diseno-maestro-bot-rol]] — diseño maestro aprobado (stack Node/TS, memoria de escena + capa personal, convivencia con Tupperbox).
 > **Regla obligatoria para IAs:** leer este índice, `[[wiki/errores-conocidos]]` y el último entregable de `kb/output/` antes de tocar cualquier archivo de código.
 
 ## Entradas de wiki validadas

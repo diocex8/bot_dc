@@ -1,10 +1,11 @@
 ---
-tipo: raw
-estado: crudo
+tipo: output
+estado: final
 tema: [discord, rol, arquitectura, planificacion]
 fuente: "Sesión de diseño 2026-12-14 con el dueño"
 creado: 2026-12-14
-validado: null
+validado: 2026-12-14
+formato: "markdown-auditable-v1"
 ---
 
 # Diseño maestro — Bot de Rol para Discord (borrador para aprobación)

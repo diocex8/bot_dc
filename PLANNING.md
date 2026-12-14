@@ -76,7 +76,7 @@ Comandos (slash)  ──▶  Casos de uso  ──▶  Dominio (personaje, escena
 
 ## 4. Modelo de datos
 
-El esquema completo y el límite técnico de Tupperbox están en `kb/raw/2026-12-14-diseno-maestro-bot-rol.md` §9. Resumen:
+El esquema completo y el límite técnico de Tupperbox están en `kb/output/2026-12-14-diseno-maestro-bot-rol.md` §9. Resumen:
 
 - `personajes`: ficha indexada (slug, nombre, avatar, `propietario_id`, activo).
 - `escenas`: memoria compartida por `guild + canal + personaje`, con resumen.
