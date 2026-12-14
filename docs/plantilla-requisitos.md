@@ -9,7 +9,7 @@
 |---|---|
 | Módulo / feature | |
 | Fase (`M0`–`M7`) | |
-| Rama | `feat/...` |
+| Rama | `feature/...` |
 | Autor | |
 | Fecha | |
 | Estado | borrador / en revisión / aprobado |

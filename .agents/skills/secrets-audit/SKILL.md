@@ -1,7 +1,7 @@
 ---
 name: secrets-audit
-description: "Find leaked secrets in source code, Git history, build artifacts, and infrastructure — and audit the secrets-management posture preventing future leaks. Use when the user mentions 'secrets audit,' 'secret scanning,' 'leaked credentials,' 'API key in code,' 'gitleaks,' 'trufflehog,' 'git history scan,' 'secrets management,' 'vault audit,' 'rotation policy,' 'AWS Secrets Manager,' 'HashiCorp Vault,' 'Doppler,' '1Password Secrets Automation,' 'sealed-secrets,' 'External Secrets Operator,' 'secrets in MCP config,' 'API key in Claude transcript,' 'is this key public,' or needs to find or prevent credential exposure."
-allowed-tools: Read, Grep, Glob, WebSearch, Bash(trufflehog git:*)
+description: "Find leaked secrets in source code, Git history, build artifacts, and infrastructure — and audit the secrets-management posture preventing future leaks. Use when the user mentions 'secrets audit,' 'secret scanning,' 'leaked credentials,' 'API key in code,' 'gitleaks,' 'git history scan,' 'secrets management,' 'vault audit,' 'rotation policy,' 'AWS Secrets Manager,' 'HashiCorp Vault,' 'Doppler,' '1Password Secrets Automation,' 'sealed-secrets,' 'External Secrets Operator,' 'secrets in MCP config,' 'API key in Claude transcript,' 'is this key public,' or needs to find or prevent credential exposure."
+allowed-tools: Read, Grep, Glob, WebSearch, Bash(gitleaks:*)
 ---
 
 # Secrets Audit — Credential Exposure and Secrets-Management Review
@@ -10,7 +10,7 @@ Two halves: (1) find secrets that have already leaked into source, history, or a
 
 Most secret leaks aren't "we forgot to redact" — they're "we never had a system, so every developer made up their own approach." This skill covers both the cleanup and the prevention.
 
-Cross-references: `dependency-audit` (CI-related secrets risk in build-time exposure), `iam-audit` (workload identity federation as the alternative to long-lived keys), `owasp-audit` A04:2025 Cryptographic Failures (hard-coded secrets found during an app review), `agent-supply-chain-audit` (the skills, hooks, and MCP servers that sit next to these agent configs and can read them), `incident-triage` and `threat-hunting` (the exfiltration-collector domains below as egress indicators), `scanner-pipeline` (gitleaks / trufflehog across full history and a whole fleet of repos, on a schedule), `personal-opsec` (the operator's own machine, where agent tokens and pasted secrets actually live), `cicd-security` (which workflows and forks can reach CI secrets).
+Cross-references: `dependency-audit` (CI-related secrets risk in build-time exposure), `iam-audit` (workload identity federation as the alternative to long-lived keys), `owasp-audit` A04:2025 Cryptographic Failures (hard-coded secrets found during an app review), `agent-supply-chain-audit` (the skills, hooks, and MCP servers that sit next to these agent configs and can read them), `incident-triage` and `threat-hunting` (the exfiltration-collector domains below as egress indicators), `scanner-pipeline` (gitleaks across full history and a whole fleet of repos, on a schedule), `personal-opsec` (the operator's own machine, where agent tokens and pasted secrets actually live), `cicd-security` (which workflows and forks can reach CI secrets).
 
 ## Authorization
 
@@ -91,7 +91,7 @@ data the enabled API returns); otherwise it's a hardening note.
 | Tool | Use |
 |---|---|
 | `gitleaks detect` | Fast, low FP, run as pre-commit and in CI; supports custom rules |
-| `trufflehog git file://.` | Verifies findings against the real API (high confidence) |
+| `gitleaks git` | Scans full history with the same rule set (high confidence) |
 | `detect-secrets scan` | Yelp's tool; good baseline file workflow |
 | GitHub Secret Scanning | Free for public repos; covers most providers automatically; pushes get blocked at push time when enabled with push protection |
 | GitLab Secret Detection | Similar, built-in to CI |
@@ -108,8 +108,8 @@ git log -p -S "sk_live_" --all
 # Search only deleted lines
 git log -p --all | grep -E "^-.*sk_live_"
 
-# Trufflehog historical scan
-trufflehog git file://. --since-commit=<first-commit>
+# Historical scan over every commit
+gitleaks git --log-opts="--all"
 
 # Git history rewrite — destructive, coordinate first
 git filter-repo --invert-paths --path config/secrets.yml
@@ -328,7 +328,7 @@ Dispositions for confirmed findings: Fixed / Deferred / Accepted Risk / Mitigate
 - OWASP Cheat Sheet: Secrets Management
 - NIST SP 800-57 (Recommendation for Key Management)
 - GitGuardian "State of Secrets Sprawl" annual reports — useful for industry context
-- `gitleaks`, `trufflehog`, `detect-secrets` documentation
+- `gitleaks`, `detect-secrets` documentation
 - GitHub Secret Scanning + Push Protection documentation
 - HashiCorp Vault Architecture / Best Practices
 - AWS Secrets Manager Best Practices

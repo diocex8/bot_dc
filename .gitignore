@@ -3,11 +3,6 @@ node_modules/
 dist/
 build/
 coverage/
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
 
 # Secretos y entorno
 .env
@@ -15,7 +10,8 @@ __pycache__/
 !.env.example
 
 # Base de datos local
-datos/
+datos/*
+!datos/.gitkeep
 *.db
 *.db-wal
 *.db-shm

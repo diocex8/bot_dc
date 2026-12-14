@@ -10,7 +10,7 @@ ideas      en curso     terminado y verificado
 ## Reglas
 
 1. **Un ticket = una rama = un alcance.** No mezclar dos fases ni un fix con una feature.
-2. **Ningún ticket pasa a `done/` sin gate verde** (tests + lint + revisión de legibilidad + documentación).
+2. **Ningún ticket pasa a `done/` sin gate verde** (`npm run typecheck && npm run lint && npm test` + revisión de legibilidad + documentación).
 3. **El nombre del archivo** sigue `MX-tema-corto.md` (ej. `M1-estructura-servidor.md`).
 4. **Al cerrar**, el ticket enlaza su entregable de `kb/output/` y su rama/commit.
 5. **Si el trabajo no tenía ticket**, se registra igual en `kb/output/`.
@@ -21,7 +21,7 @@ ideas      en curso     terminado y verificado
 # MX — Título
 
 - **Fase:** MX
-- **Rama:** feat/mx-tema
+- **Rama:** feature/mx-tema
 - **Estado:** backlog | hacer | done
 - **Depende de:** —
 
