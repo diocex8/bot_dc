@@ -1,0 +1,155 @@
+roles:
+  - nombre: Staff
+    color: "#8b1e3f"
+    hoist: true
+    mencionable: false
+  - nombre: Verificado
+    color: "#4a7c59"
+    hoist: false
+    mencionable: false
+  - nombre: Miembro
+    color: "#6b7280"
+    hoist: false
+    mencionable: false
+  - nombre: Bots
+    color: "#3b82f6"
+    hoist: true
+    mencionable: false
+
+categorias:
+  - nombre: "· 🕯️ umbral ·"
+    acceso: solo_lectura
+    canales:
+      - nombre: "│·📜·bienvenida"
+        tipo: texto
+        acceso: solo_lectura
+        tema: "Entrada al servidor multi-mundo y primeros pasos."
+      - nombre: "│·⚖️·reglas"
+        tipo: texto
+        acceso: solo_lectura
+        tema: "Normas de convivencia, respeto y uso de zonas +18."
+      - nombre: "│·📣·anuncios"
+        tipo: texto
+        acceso: solo_lectura
+        tema: "Novedades del servidor, eventos y cambios del sistema."
+      - nombre: "│·🎫·soporte"
+        tipo: texto
+        acceso: soporte_tickets
+        tema: "Abre un ticket para dudas, reportes o verificacion."
+
+  - nombre: "· 🗝️ registro ·"
+    acceso: comunidad
+    canales:
+      - nombre: "│·🏷️·fichas"
+        tipo: texto
+        acceso: comunidad
+        tema: "Publica y consulta las fichas de personaje segun la plantilla."
+      - nombre: "│·🧩·autoroles"
+        tipo: texto
+        acceso: solo_lectura
+        tema: "Reacciona con Zira para elegir tus roles de acceso y perfil."
+
+  - nombre: "· 🌑 plaza ·"
+    acceso: comunidad
+    canales:
+      - nombre: "│·💬·general"
+        tipo: texto
+        acceso: comunidad
+        tema: "Conversacion abierta de la comunidad."
+        conservarDesde:
+          - general
+      - nombre: "│·🎨·arte"
+        tipo: texto
+        acceso: comunidad
+        tema: "Ilustraciones, bocetos, disenos de personajes y creaciones."
+        conservarDesde:
+          - arte
+      - nombre: "│·🖼️·multimedia"
+        tipo: texto
+        acceso: comunidad
+        tema: "Capturas, videos, musica y material compartido."
+        conservarDesde:
+          - multimedia
+      - nombre: "│·🃏·memes"
+        tipo: texto
+        acceso: comunidad
+        tema: "Humor y memes del servidor."
+        conservarDesde:
+          - memes
+      - nombre: "│·⚙️·comandos"
+        tipo: texto
+        acceso: comunidad
+        tema: "Canal dedicado para comandos de bots y utilidades."
+        conservarDesde:
+          - comandos
+      - nombre: "│·🔊·general"
+        tipo: voz
+        acceso: comunidad
+        conservarDesde:
+          - general
+
+  - nombre: "· 🪙 mercado ·"
+    acceso: comunidad
+    canales:
+      - nombre: "│·💰·economia"
+        tipo: texto
+        acceso: comunidad
+        tema: "Trabajo, tienda, banco e inventario con UnbelievaBoat."
+      - nombre: "│·🎲·juegos"
+        tipo: texto
+        acceso: comunidad
+        tema: "Minijuegos y apuestas con UnbelievaBoat."
+
+  - nombre: "· 🗡️ plano · ceniza ·"
+    acceso: rol_ic
+    canales:
+      - nombre: "│·🏰·ciudadela"
+        tipo: texto
+        acceso: rol_ic
+        tema: "Distrito de piedra, murallas y tensiones de dark fantasy."
+      - nombre: "│·🍺·posada"
+        tipo: texto
+        acceso: rol_ic
+        tema: "Punto de encuentro neutral para viajeros de cualquier plano."
+
+  - nombre: "· 🛰️ plano · nexo ·"
+    acceso: rol_ic
+    canales:
+      - nombre: "│·🌌·estacion-cero"
+        tipo: texto
+        acceso: rol_ic
+        tema: "Muelle orbital de enlace entre mundos sci-fi y anime."
+      - nombre: "│·🌃·distrito-umbra"
+        tipo: texto
+        acceso: rol_ic
+        tema: "Calles de neon, contratos y zonas bajas del Nexo."
+
+  - nombre: "· 🩸 abismo ·"
+    acceso: nsfw
+    canales:
+      - nombre: "│·🥀·rol-adulto"
+        tipo: texto
+        acceso: nsfw
+        nsfw: true
+        tema: "Escenas de rol exclusivas para miembros verificados (+18)."
+      - nombre: "│·🔞·galeria-privada"
+        tipo: texto
+        acceso: nsfw
+        nsfw: true
+        tema: "Material +18 exclusivo para miembros verificados."
+
+  - nombre: "· 🔒 consejo ·"
+    acceso: staff_privado
+    canales:
+      - nombre: "│·🛡️·staff"
+        tipo: texto
+        acceso: staff_privado
+        tema: "Coordinacion interna del equipo de moderacion."
+      - nombre: "│·📋·logs"
+        tipo: texto
+        acceso: staff_privado
+        tema: "Registro de eventos, moderacion y auditoria del bot."
+
+  - nombre: "· 🎫 tickets ·"
+    acceso: staff_privado
+    canales: []
