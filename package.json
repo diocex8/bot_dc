@@ -10,6 +10,9 @@
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "deploy:commands": "tsx src/bot/deployComandos.ts",
+    "server:snapshot": "tsx src/servidor/cliEstructura.ts --snapshot",
+    "server:dry-run": "tsx src/servidor/cliEstructura.ts --dry-run",
+    "server:apply": "tsx src/servidor/cliEstructura.ts --apply",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -19,7 +22,9 @@
   "dependencies": {
     "discord.js": "14.28.1",
     "dotenv": "18.0.10",
-    "tsx": "4.23.16"
+    "tsx": "4.23.16",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

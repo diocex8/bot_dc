@@ -2,7 +2,7 @@
 
 Bot de roleplay con IA para un servidor de Discord en español. Convive con **Tupperbox** (personajes), **UnbelievaBoat** (economía) y **Zira** (roles): no los reemplaza.
 
-> **Estado:** `M0` completado y verificado localmente y en vivo (`NPR#9910`, `/ping`); siguiente fase: `M1` (estructura del servidor).
+> **Estado:** `M0` y `M1` completados y verificados (49 tests, `typecheck`, `lint` y `npm audit` en verde; `M0` probado en vivo con `NPR#9910`; `M1` listo para aplicar con `server:dry-run` y `server:apply`). Siguiente fase: `M2` (personajes).
 
 ## Qué hace (objetivo)
 
@@ -68,7 +68,7 @@ npm run deploy:commands
 npm run dev
 ```
 
-Comandos verificados en `M0`: `dev`, `start`, `deploy:commands`, `typecheck`, `test`, `lint`, `format`.
+Comandos verificados en `M0` y `M1`: `dev`, `start`, `deploy:commands`, `server:snapshot`, `server:dry-run`, `server:apply`, `typecheck`, `test`, `lint`, `format`.
 
 ## Licencia
 

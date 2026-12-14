@@ -19,7 +19,7 @@
 | Lenguaje | TypeScript | 7.0.2 |
 | Discord | `discord.js` | 14.28.1 |
 | Base de datos | `node:sqlite` nativo (WAL, `STRICT`, 1 conexión por proceso) | incluido en Node 24 |
-| Config | YAML versionado + Zod | según `M2` |
+| Config | YAML (`yaml` 2.9.1) + Zod (`zod` 4.6.7) | fijado en `M1` |
 | Tests | Vitest | 5.1.2 |
 | Lint/format | Biome | 2.6.11 |
 | Ejecución TS | tsx | 4.23.16 |
@@ -219,6 +219,9 @@ Se fijan en `M0` y viven en `package.json`:
 | `npm run dev` | Ejecuta el bot con `tsx watch` |
 | `npm start` | Ejecuta el bot sin watch |
 | `npm run deploy:commands` | Registra los comandos slash contra Discord |
+| `npm run server:snapshot` | Captura snapshot JSON del servidor en `datos/snapshots/` |
+| `npm run server:dry-run` | Simula los cambios de `config/servidor.yaml` sin mutar |
+| `npm run server:apply` | Aplica `config/servidor.yaml` con snapshots antes/despues |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest en modo `run` |
 | `npm run lint` | `biome check .` |
