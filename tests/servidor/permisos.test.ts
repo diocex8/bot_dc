@@ -61,4 +61,28 @@ describe("construirReglasPermisos", () => {
       PermissionFlagsBits.ViewChannel,
     );
   });
+
+  it("no asigna en overwrites permisos que el bot no tiene (como ManageMessages)", () => {
+    const permitidos = new Set<bigint>([
+      PermissionFlagsBits.ViewChannel,
+      PermissionFlagsBits.SendMessages,
+      PermissionFlagsBits.ReadMessageHistory,
+    ]);
+    const perfiles = [
+      "solo_lectura",
+      "comunidad",
+      "rol_ic",
+      "nsfw",
+      "staff_privado",
+      "soporte_tickets",
+    ] as const;
+
+    for (const perfil of perfiles) {
+      for (const regla of construirReglasPermisos(perfil, CONTEXTO_ROLES)) {
+        for (const bit of [...regla.allow, ...regla.deny]) {
+          expect(permitidos.has(bit)).toBe(true);
+        }
+      }
+    }
+  });
 });

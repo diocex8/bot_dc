@@ -25,8 +25,6 @@ const PERMISOS_ESCRITURA = [
   PermissionFlagsBits.ReadMessageHistory,
 ] as const;
 
-const PERMISOS_STAFF = [...PERMISOS_ESCRITURA, PermissionFlagsBits.ManageMessages] as const;
-
 function agregarSiExiste(
   reglas: ReglaPermiso[],
   id: string | undefined,
@@ -50,7 +48,7 @@ function construirPermisosPrivados(
     { id: contexto.botId, tipo: "miembro", allow: [...PERMISOS_ESCRITURA], deny: [] },
   ];
 
-  agregarSiExiste(reglas, contexto.rolesPorNombre.get("staff"), PERMISOS_STAFF);
+  agregarSiExiste(reglas, contexto.rolesPorNombre.get("staff"), PERMISOS_ESCRITURA);
   if (acceso === "nsfw") {
     agregarSiExiste(reglas, contexto.rolesPorNombre.get("verificado"), PERMISOS_ESCRITURA);
   }
@@ -69,7 +67,7 @@ function construirPermisosRestringidos(
       deny: [PermissionFlagsBits.SendMessages],
     },
   ];
-  agregarSiExiste(reglas, contexto.rolesPorNombre.get("staff"), PERMISOS_STAFF);
+  agregarSiExiste(reglas, contexto.rolesPorNombre.get("staff"), PERMISOS_ESCRITURA);
   if (conBot) {
     reglas.push({ id: contexto.botId, tipo: "miembro", allow: [...PERMISOS_ESCRITURA], deny: [] });
   }

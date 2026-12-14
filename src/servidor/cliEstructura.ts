@@ -146,10 +146,19 @@ async function crearCanalDiscord(
   return creado.id;
 }
 
+async function ejecutarConContexto<T>(etiqueta: string, accion: () => Promise<T>): Promise<T> {
+  try {
+    return await accion();
+  } catch (error) {
+    const detalle = error instanceof Error ? error.message : "desconocido";
+    throw new Error(`Fallo en ${etiqueta}: ${detalle}`);
+  }
+}
+
 async function crearRolDiscord(guild: Guild, rol: DefinicionRol): Promise<string> {
   const creado = await guild.roles.create({
     name: rol.nombre,
-    color: Number.parseInt(rol.color.slice(1), 16),
+    colors: { primaryColor: Number.parseInt(rol.color.slice(1), 16) },
     hoist: rol.hoist,
     mentionable: rol.mencionable,
   });
@@ -178,10 +187,19 @@ export function crearPuertoDiscord(guild: Guild, botId: string): PuertoGuildEstr
         PermissionFlagsBits.ManageChannels,
         PermissionFlagsBits.ManageRoles,
       ]) ?? false,
-    crearRol: (rol) => crearRolDiscord(guild, rol),
-    crearCategoria: (categoria) => crearCategoriaDiscord(guild, botId, categoria),
-    crearCanal: (entrada) => crearCanalDiscord(guild, botId, entrada),
-    actualizarCanal: (entrada) => aplicarActualizacionCanal(guild, botId, entrada),
+    crearRol: (rol) => ejecutarConContexto(`rol ${rol.nombre}`, () => crearRolDiscord(guild, rol)),
+    crearCategoria: (categoria) =>
+      ejecutarConContexto(`categoria ${categoria.nombre}`, () =>
+        crearCategoriaDiscord(guild, botId, categoria),
+      ),
+    crearCanal: (entrada) =>
+      ejecutarConContexto(`canal ${entrada.canal.nombre}`, () =>
+        crearCanalDiscord(guild, botId, entrada),
+      ),
+    actualizarCanal: (entrada) =>
+      ejecutarConContexto(`actualizacion ${entrada.canal.nombre}`, () =>
+        aplicarActualizacionCanal(guild, botId, entrada),
+      ),
   };
 }
 
