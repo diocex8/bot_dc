@@ -1,10 +1,10 @@
 ---
 name: prompt-craft
-description: "Reglas y plantillas para escribir prompts de élite basadas en la guía oficial de prompting de Claude, y para producir entregables que no parezcan genéricos de IA. Úsala al redactar instrucciones para Neon/OpenCode, al pedir trabajo creativo, al revisar un prompt antes de enviarlo o al convertir un deseo vago en un brief verificable."
+description: "Reglas y plantillas para escribir prompts de élite basadas en la guía oficial de prompting de Claude, y para producir entregables que no parezcan genéricos de IA. Úsala al redactar instrucciones para OpenCode, al pedir trabajo creativo, al revisar un prompt antes de enviarlo o al convertir un deseo vago en un brief verificable."
 version: 1.0.0
 ---
 
-# Prompt Craft — STD Agent
+# Prompt Craft — bot_dc
 
 > Basado en la documentación oficial de Anthropic:
 > - Prompting best practices: `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices`
@@ -65,15 +65,16 @@ Para tareas cortas, elimina las secciones que no aportan. Para tareas de código
 
 ## 3. Plantillas por rol
 
-### 3.1 Neon (orquestador) → OpenCode (implementador)
+### 3.1 Arquitecto → OpenCode (implementador)
 
 ```text
-Eres Neon, revisor y orquestador del proyecto STD Agent. No implementas: decides, revisas y autorizas.
+Eres el arquitecto del proyecto bot_dc (bot de roleplay en Discord con Node 24 + TypeScript).
+No implementas: decides, revisas y autorizas.
 
 CONTEXTO:
 - Rama/base: <hash y rama>
-- Entrada revisada: <ruta de bitácora>
-- Gate actual: <ruff/pytest/stdlib/redteam/check>
+- Entrada revisada: <ruta de kb/raw o kb/output>
+- Gate actual: <typecheck/lint/test/red-team>
 - Alcance autorizado: <una fase o un fix; nada más>
 
 TAREA:
@@ -96,13 +97,13 @@ FORMATO:
 - Siguiente prompt para OpenCode, listo para copiar.
 
 CRITERIOS DE ACEPTACIÓN: el prompt siguiente permite ejecutar sin ambigüedad y su resultado se puede verificar con el gate del proyecto.
-INCERTIDUMBRE: si falta un dato de negocio, pregunta al Dueño; no lo inventes.
+INCERTIDUMBRE: si falta un dato de negocio, pregunta al dueño; no lo inventes.
 ```
 
-### 3.2 OpenCode (implementador) → Neon (orquestador)
+### 3.2 OpenCode (implementador) → arquitecto
 
 ```text
-Eres OpenCode, implementador del proyecto STD Agent. Trabajas en una rama, con TDD y evidencia.
+Eres OpenCode, implementador del proyecto bot_dc. Trabajas en una rama, con TDD y evidencia.
 
 CONTEXTO:
 - Entrada que responde: <número>
@@ -116,7 +117,7 @@ RESTRICCIONES:
 - MUST: prueba roja antes de producción; gate completo antes de merge.
 - MUST: no afirmar "verde" sin comando y salida.
 - MUST: documentar qué cambió, por qué, trade-offs, errores y dudas.
-- MUST NOT: tocar fuera del alcance, cambiar AAD/esquema/severidad sin decisión.
+- MUST NOT: tocar fuera del alcance, cambiar esquema/seguridad/alcance sin decisión.
 - MUST NOT: rellenar con texto genérico.
 
 FORMATO DEL REPORTE:
@@ -124,10 +125,10 @@ FORMATO DEL REPORTE:
 2. Por qué así (alternativas descartadas).
 3. Trade-offs y riesgos.
 4. Verificación (tabla comando → resultado).
-5. Dudas abiertas y qué debe revisar Neon.
+5. Dudas abiertas y qué debe revisar el arquitecto.
 ```
 
-### 3.3 Brief creativo (contenido,文案, diseño)
+### 3.3 Brief creativo (contenido, diseño, eventos)
 
 ```text
 ROL: <especialista real: redactor técnico, diseñador editorial, guionista...>
@@ -158,7 +159,7 @@ PROHIBIDO: aperturas genéricas, adjetivos vacíos, listas simétricas, "en el m
 ### Reglas de escritura
 1. **Concreción primero.** Nombres, cifras, fechas, archivos, comandos, versiones. Si no puedes ser concreto, di por qué.
 2. **Una postura.** Recomienda una opción y explica el costo de las otras. No promedies.
-3. **Especialista, no generalista.** Usa el vocabulario real del dominio: m³, Pino Caribe, Maturín, HMAC, outbox, `BEGIN IMMEDIATE`, Odoo JSON-RPC.
+3. **Especialista, no generalista.** Usa el vocabulario real del dominio: `deferReply`, webhook de canal, `interaction.user.id`, memoria de escena, `PRAGMA journal_mode = WAL`, adaptador de LLM.
 4. **Ritmo humano.** Varía la longitud de las frases. No todas las secciones necesitan tres bullets.
 5. **Muestra, no declares.** "El lease se reclama con `UPDATE ... WHERE bloqueado_hasta <= ?`" en vez de "la solución es robusta".
 6. **Elimina el relleno.** Si una frase se puede borrar sin perder información, se borra.

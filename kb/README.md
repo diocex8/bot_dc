@@ -35,7 +35,7 @@ Una nota o módulo solo pasa a `wiki/` (o se publica como terminado en `output/`
 - [ ] **2. Verdad verificada:** afirmaciones comprobadas contra el código, los tests en verde, la API de Discord o una fuente oficial — nunca suposiciones.
 - [ ] **3. Stack real:** aplica al stack aprobado del proyecto (ver `PLANNING.md`).
 - [ ] **4. Seguridad y cero fugas:** respeta el token de Discord, los datos de usuarios, el aislamiento por usuario/canal y la protección anti-Prompt Injection.
-- [ ] **5. Legibilidad humana (< 2 min):** nombres claros, funciones ≤ 25 líneas con una sola responsabilidad (SRP), cero sobre-ingeniería.
+- [ ] **5. Legibilidad humana (< 2 min):** nombres claros, funciones ≤ 25 líneas con una sola responsabilidad (SRP), ≤ 3 parámetros y anidación ≤ 3, cero sobre-ingeniería.
 - [ ] **6. Claridad operativa:** una persona que no estuvo en la sesión puede ejecutarlo paso a paso.
 - [ ] **7. Sin ambigüedad:** toda decisión explica *qué* se decidió, *por qué* y *bajo qué criterio*.
 
