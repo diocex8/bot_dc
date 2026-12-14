@@ -16,6 +16,7 @@ Bot de roleplay con IA para un servidor de Discord en español. Convive con **Tu
 
 | Archivo | Para qué |
 |---|---|
+| `idea.md` | Brief completo del proyecto para otra IA (contexto, decisiones, flujo y reglas) |
 | `AGENTS.md` | Reglas de trabajo, prompting, git, seguridad y Definition of Done |
 | `PLANNING.md` | Visión, stack, arquitectura, modelo de datos y fases |
 | `kb/README.md` | Cómo funciona la base de conocimiento (`raw → wiki → output`) |
