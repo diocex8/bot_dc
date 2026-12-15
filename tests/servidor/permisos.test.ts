@@ -60,6 +60,7 @@ describe("construirReglasPermisos", () => {
     expect(soporte.find((r) => r.id === "everyone-1")?.allow).toContain(
       PermissionFlagsBits.ViewChannel,
     );
+    expect(soporte).toEqual(lectura);
   });
 
   it("no asigna en overwrites permisos que el bot no tiene (como ManageMessages)", () => {

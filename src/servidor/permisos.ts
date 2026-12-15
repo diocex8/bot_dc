@@ -55,10 +55,7 @@ function construirPermisosPrivados(
   return reglas;
 }
 
-function construirPermisosRestringidos(
-  contexto: ContextoRolesPermiso,
-  conBot: boolean,
-): ReglaPermiso[] {
+function construirPermisosSoloLectura(contexto: ContextoRolesPermiso): ReglaPermiso[] {
   const reglas: ReglaPermiso[] = [
     {
       id: contexto.everyoneId,
@@ -68,9 +65,6 @@ function construirPermisosRestringidos(
     },
   ];
   agregarSiExiste(reglas, contexto.rolesPorNombre.get("staff"), PERMISOS_ESCRITURA);
-  if (conBot) {
-    reglas.push({ id: contexto.botId, tipo: "miembro", allow: [...PERMISOS_ESCRITURA], deny: [] });
-  }
   return reglas;
 }
 
@@ -81,11 +75,8 @@ export function construirReglasPermisos(
   if (acceso === "nsfw" || acceso === "staff_privado") {
     return construirPermisosPrivados(acceso, contexto);
   }
-  if (acceso === "solo_lectura") {
-    return construirPermisosRestringidos(contexto, false);
-  }
-  if (acceso === "soporte_tickets") {
-    return construirPermisosRestringidos(contexto, true);
+  if (acceso === "solo_lectura" || acceso === "soporte_tickets") {
+    return construirPermisosSoloLectura(contexto);
   }
   return [{ id: contexto.everyoneId, tipo: "rol", allow: [...PERMISOS_ESCRITURA], deny: [] }];
 }

@@ -49,7 +49,7 @@ validado: 2026-12-14
 25. **Interacción sin ACK en 3 s.** Discord invalida la interacción si no se responde en ~3 s. Todo flujo que pueda llamar a un LLM debe hacer `deferReply({ flags: MessageFlags.Ephemeral })` antes de la llamada y cerrar con `deleteReply()` o `editReply()`.
 26. **Memoria privada en canal público (OWASP LLM02).** La capa personal por jugador (`memorias_personales`) solo puede participar en DM, hilo privado o respuesta efímera. En canales compartidos se inyecta únicamente la memoria de escena; el filtrado se hace en código y SQL, nunca pidiéndoselo al modelo.
 27. **Tokens sintéticos literales en tests o docs disparan GitHub Push Protection (GH013).** Nunca escribir un literal plano con formato de token de Discord en tests ni documentación; construir el valor sintético en tiempo de ejecución (p. ej. `['parte1', 'parte2', 'parte3'].join('.')`) para probar la redacción sin bloquear el push.
-28. **Permisos en `permissionOverwrites` y `RoleManager#create()` en `discord.js` 14.28.1.** Prohibido asignar en `permissionOverwrites` permisos que el propio bot no posee (ej. `ManageMessages` dispara `50013: Missing Permissions` al crear categorías/canales). Además, `guild.roles.create()` depreca `color`: usar `colors: { primaryColor }`.
+28. **Permisos en `permissionOverwrites` y `RoleManager#create()` en `discord.js` 14.28.1.** Prohibido asignar en `permissionOverwrites` permisos que el propio bot no posee (ej. `ManageMessages` dispara `50013: Missing Permissions` al crear categorías/canales), o conceder en un canal hijo un permiso que el bot hereda denegado desde la categoría padre (`SendMessages` en `soporte_tickets` bajo `solo_lectura`). Además, `guild.roles.create()` depreca `color`: usar `colors: { primaryColor }`.
 
 ## Relacionadas
 
