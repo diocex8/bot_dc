@@ -16,6 +16,8 @@ import { cargarConfig } from "../config";
 import { crearLogger } from "../logger";
 import type {
   EntradaActualizarCanal,
+  EntradaActualizarCategoria,
+  EntradaActualizarRol,
   EntradaCrearCanal,
   PuertoGuildEstructura,
 } from "./aplicarEstructura";
@@ -27,6 +29,7 @@ import {
   type PerfilAcceso,
 } from "./esquemaServidor";
 import { construirReglasPermisos, type ReglaPermiso } from "./permisos";
+import { normalizarClaveSemantica } from "./planificador";
 import {
   construirSnapshot,
   type SnapshotCanal,
@@ -99,7 +102,7 @@ async function construirOverwrites(
 ): Promise<OverwriteResolvable[]> {
   const roles = await guild.roles.fetch();
   const rolesPorNombre = new Map(
-    [...roles.values()].map((rol) => [rol.name.trim().toLowerCase(), rol.id]),
+    [...roles.values()].map((rol) => [normalizarClaveSemantica(rol.name), rol.id]),
   );
   const reglas = construirReglasPermisos(acceso, {
     everyoneId: guild.roles.everyone.id,
@@ -179,18 +182,51 @@ async function crearCategoriaDiscord(
   return creada.id;
 }
 
+async function actualizarRolDiscord(guild: Guild, entrada: EntradaActualizarRol): Promise<void> {
+  const rol = await guild.roles.fetch(entrada.idExistente);
+  if (rol === null) return;
+  await rol.edit({
+    name: entrada.rol.nombre,
+    colors: { primaryColor: Number.parseInt(entrada.rol.color.slice(1), 16) },
+    hoist: entrada.rol.hoist,
+    mentionable: entrada.rol.mencionable,
+  });
+}
+
+async function actualizarCategoriaDiscord(
+  guild: Guild,
+  entrada: EntradaActualizarCategoria,
+): Promise<void> {
+  const canal = await guild.channels.fetch(entrada.idExistente);
+  if (canal === null || canal.isThread()) return;
+  await canal.edit({ name: entrada.categoria.nombre });
+}
+
+function tienePermisosEstructura(guild: Guild): boolean {
+  return (
+    guild.members.me?.permissions.has([
+      PermissionFlagsBits.ManageChannels,
+      PermissionFlagsBits.ManageRoles,
+    ]) ?? false
+  );
+}
+
 export function crearPuertoDiscord(guild: Guild, botId: string): PuertoGuildEstructura {
   return {
     obtenerSnapshot: () => leerSnapshotGuild(guild),
-    tienePermisosEstructura: () =>
-      guild.members.me?.permissions.has([
-        PermissionFlagsBits.ManageChannels,
-        PermissionFlagsBits.ManageRoles,
-      ]) ?? false,
+    tienePermisosEstructura: () => tienePermisosEstructura(guild),
     crearRol: (rol) => ejecutarConContexto(`rol ${rol.nombre}`, () => crearRolDiscord(guild, rol)),
+    actualizarRol: (entrada) =>
+      ejecutarConContexto(`actualizacion rol ${entrada.rol.nombre}`, () =>
+        actualizarRolDiscord(guild, entrada),
+      ),
     crearCategoria: (categoria) =>
       ejecutarConContexto(`categoria ${categoria.nombre}`, () =>
         crearCategoriaDiscord(guild, botId, categoria),
+      ),
+    actualizarCategoria: (entrada) =>
+      ejecutarConContexto(`actualizacion categoria ${entrada.categoria.nombre}`, () =>
+        actualizarCategoriaDiscord(guild, entrada),
       ),
     crearCanal: (entrada) =>
       ejecutarConContexto(`canal ${entrada.canal.nombre}`, () =>

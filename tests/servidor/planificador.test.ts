@@ -1,7 +1,11 @@
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cargarEstructuraServidor } from "../../src/servidor/esquemaServidor";
-import { formatearResumenPlan, planificarCambios } from "../../src/servidor/planificador";
+import {
+  formatearResumenPlan,
+  normalizarClaveSemantica,
+  planificarCambios,
+} from "../../src/servidor/planificador";
 import type { SnapshotCanal, SnapshotServidor } from "../../src/servidor/snapshot";
 
 function cargarConfigReal() {
@@ -109,10 +113,105 @@ describe("planificarCambios", () => {
     });
 
     expect(plan.rolesACrear).toEqual([]);
+    expect(plan.rolesAActualizar).toEqual([]);
     expect(plan.categoriasACrear).toEqual([]);
+    expect(plan.categoriasAActualizar).toEqual([]);
     expect(plan.canalesACrear).toEqual([]);
     expect(plan.canalesAActualizar).toEqual([]);
     expect(plan.totalCambios).toBe(0);
     expect(formatearResumenPlan(plan)).toContain("Cambios totales: 0");
+  });
+
+  it("normaliza tipografias Unicode con NFKD para resolver claves semanticas", () => {
+    expect(normalizarClaveSemantica("𝐒𝐭𝐚𝐟𝐟")).toBe("staff");
+    expect(normalizarClaveSemantica("𝐕𝐞𝐫𝐢𝐟𝐢𝐜𝐚𝐝𝐨")).toBe("verificado");
+    expect(normalizarClaveSemantica("𝔪𝔢𝔯𝔠𝔞𝔡𝔬")).toBe("mercado");
+  });
+
+  it("renombra en sitio roles, categorias y canales previos hacia la nueva tipografia sin duplicar", () => {
+    const estructura = cargarConfigReal();
+    const rolesPrevios = ["Staff", "Verificado", "Miembro", "Bots"].map((nombre, i) => ({
+      id: `r-${i}`,
+      nombre,
+      color: "#000000",
+      hoist: false,
+      mencionable: false,
+    }));
+    const nombresCatPrevios = [
+      "· 🕯️ umbral ·",
+      "· 🗝️ registro ·",
+      "· 🌑 plaza ·",
+      "· 🪙 mercado ·",
+      "· 🗡️ plano · ceniza ·",
+      "· 🛰️ plano · nexo ·",
+      "· 🩸 abismo ·",
+      "· 🔒 consejo ·",
+      "· 🎫 tickets ·",
+    ];
+    const categoriasPrevias: SnapshotCanal[] = nombresCatPrevios.map((nombre, i) => ({
+      id: `cat-${i}`,
+      nombre,
+      tipo: "categoria",
+      categoriaId: null,
+      tema: null,
+      nsfw: false,
+    }));
+    const canalesPrevios: SnapshotCanal[] = [
+      {
+        id: "c1",
+        nombre: "│·📜·bienvenida",
+        tipo: "texto",
+        categoriaId: "cat-0",
+        tema: null,
+        nsfw: false,
+      },
+      {
+        id: "c2",
+        nombre: "│·⚖️·reglas",
+        tipo: "texto",
+        categoriaId: "cat-0",
+        tema: null,
+        nsfw: false,
+      },
+      {
+        id: "c3",
+        nombre: "│·📣·anuncios",
+        tipo: "texto",
+        categoriaId: "cat-0",
+        tema: null,
+        nsfw: false,
+      },
+      {
+        id: "c4",
+        nombre: "│·💬·general",
+        tipo: "texto",
+        categoriaId: "cat-2",
+        tema: null,
+        nsfw: false,
+      },
+      {
+        id: "c5",
+        nombre: "│·🔊·general",
+        tipo: "voz",
+        categoriaId: "cat-2",
+        tema: null,
+        nsfw: false,
+      },
+    ];
+
+    const plan = planificarCambios(estructura, {
+      guildId: "g1",
+      guildNombre: "Pruebas",
+      capturadoEn: "2026-12-14T20:00:00.000Z",
+      roles: rolesPrevios,
+      canales: [...categoriasPrevias, ...canalesPrevios],
+    });
+
+    expect(plan.rolesACrear).toEqual([]);
+    expect(plan.rolesAActualizar).toHaveLength(4);
+    expect(plan.categoriasACrear).toEqual([]);
+    expect(plan.categoriasAActualizar).toHaveLength(9);
+    expect(plan.canalesAActualizar).toHaveLength(5);
+    expect(plan.canalesACrear).toHaveLength(17);
   });
 });

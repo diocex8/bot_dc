@@ -1,155 +1,219 @@
 roles:
-  - nombre: Staff
+  - nombre: "𝐒𝐭𝐚𝐟𝐟"
     color: "#8b1e3f"
     hoist: true
     mencionable: false
-  - nombre: Verificado
+    conservarDesde:
+      - Staff
+  - nombre: "𝐕𝐞𝐫𝐢𝐟𝐢𝐜𝐚𝐝𝐨"
     color: "#4a7c59"
     hoist: false
     mencionable: false
-  - nombre: Miembro
+    conservarDesde:
+      - Verificado
+  - nombre: "𝐌𝐢𝐞𝐦𝐛𝐫𝐨"
     color: "#6b7280"
     hoist: false
     mencionable: false
-  - nombre: Bots
+    conservarDesde:
+      - Miembro
+  - nombre: "𝐁𝐨𝐭𝐬"
     color: "#3b82f6"
     hoist: true
     mencionable: false
+    conservarDesde:
+      - Bots
 
 categorias:
-  - nombre: "· 🕯️ umbral ·"
+  - nombre: "· 🕯️ 𝔲𝔪𝔟𝔯𝔞𝔩 ·"
     acceso: solo_lectura
+    conservarDesde:
+      - "· 🕯️ umbral ·"
     canales:
-      - nombre: "│·📜·bienvenida"
+      - nombre: "│·📜·ʙɪᴇɴᴠᴇɴɪᴅᴀ"
         tipo: texto
         acceso: solo_lectura
         tema: "Entrada al servidor multi-mundo y primeros pasos."
-      - nombre: "│·⚖️·reglas"
+        conservarDesde:
+          - "│·📜·bienvenida"
+      - nombre: "│·⚖️·ʀᴇɢʟᴀꜱ"
         tipo: texto
         acceso: solo_lectura
         tema: "Normas de convivencia, respeto y uso de zonas +18."
-      - nombre: "│·📣·anuncios"
+        conservarDesde:
+          - "│·⚖️·reglas"
+      - nombre: "│·📣·ᴀɴᴜɴᴄɪᴏꜱ"
         tipo: texto
         acceso: solo_lectura
         tema: "Novedades del servidor, eventos y cambios del sistema."
-      - nombre: "│·🎫·soporte"
+        conservarDesde:
+          - "│·📣·anuncios"
+      - nombre: "│·🎫·ꜱᴏᴘᴏʀᴛᴇ"
         tipo: texto
         acceso: soporte_tickets
         tema: "Abre un ticket para dudas, reportes o verificacion."
+        conservarDesde:
+          - "│·🎫·soporte"
 
-  - nombre: "· 🗝️ registro ·"
+  - nombre: "· 🗝️ 𝔯𝔢𝔤𝔦𝔰𝔱𝔯𝔬 ·"
     acceso: comunidad
+    conservarDesde:
+      - "· 🗝️ registro ·"
     canales:
-      - nombre: "│·🏷️·fichas"
+      - nombre: "│·🏷️·ꜰɪᴄʜᴀꜱ"
         tipo: texto
         acceso: comunidad
         tema: "Publica y consulta las fichas de personaje segun la plantilla."
-      - nombre: "│·🧩·autoroles"
+        conservarDesde:
+          - "│·🏷️·fichas"
+      - nombre: "│·🧩·ᴀᴜᴛᴏʀᴏʟᴇꜱ"
         tipo: texto
         acceso: solo_lectura
         tema: "Reacciona con Zira para elegir tus roles de acceso y perfil."
+        conservarDesde:
+          - "│·🧩·autoroles"
 
-  - nombre: "· 🌑 plaza ·"
+  - nombre: "· 🌑 𝔭𝔩𝔞𝔷𝔞 ·"
     acceso: comunidad
+    conservarDesde:
+      - "· 🌑 plaza ·"
     canales:
-      - nombre: "│·💬·general"
+      - nombre: "│·💬·ɢᴇɴᴇʀᴀʟ"
         tipo: texto
         acceso: comunidad
         tema: "Conversacion abierta de la comunidad."
         conservarDesde:
+          - "│·💬·general"
           - general
-      - nombre: "│·🎨·arte"
+      - nombre: "│·🎨·ᴀʀᴛᴇ"
         tipo: texto
         acceso: comunidad
         tema: "Ilustraciones, bocetos, disenos de personajes y creaciones."
         conservarDesde:
+          - "│·🎨·arte"
           - arte
-      - nombre: "│·🖼️·multimedia"
+      - nombre: "│·🖼️·ᴍᴜʟᴛɪᴍᴇᴅɪᴀ"
         tipo: texto
         acceso: comunidad
         tema: "Capturas, videos, musica y material compartido."
         conservarDesde:
+          - "│·🖼️·multimedia"
           - multimedia
-      - nombre: "│·🃏·memes"
+      - nombre: "│·🃏·ᴍᴇᴍᴇꜱ"
         tipo: texto
         acceso: comunidad
         tema: "Humor y memes del servidor."
         conservarDesde:
+          - "│·🃏·memes"
           - memes
-      - nombre: "│·⚙️·comandos"
+      - nombre: "│·⚙️·ᴄᴏᴍᴀɴᴅᴏꜱ"
         tipo: texto
         acceso: comunidad
         tema: "Canal dedicado para comandos de bots y utilidades."
         conservarDesde:
+          - "│·⚙️·comandos"
           - comandos
-      - nombre: "│·🔊·general"
+      - nombre: "│·🔊·ɢᴇɴᴇʀᴀʟ"
         tipo: voz
         acceso: comunidad
         conservarDesde:
+          - "│·🔊·general"
           - general
 
-  - nombre: "· 🪙 mercado ·"
+  - nombre: "· 🪙 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·"
     acceso: comunidad
+    conservarDesde:
+      - "· 🪙 mercado ·"
     canales:
-      - nombre: "│·💰·economia"
+      - nombre: "│·💰·ᴇᴄᴏɴᴏᴍɪᴀ"
         tipo: texto
         acceso: comunidad
         tema: "Trabajo, tienda, banco e inventario con UnbelievaBoat."
-      - nombre: "│·🎲·juegos"
+        conservarDesde:
+          - "│·💰·economia"
+      - nombre: "│·🎲·ᴊᴜᴇɢᴏꜱ"
         tipo: texto
         acceso: comunidad
         tema: "Minijuegos y apuestas con UnbelievaBoat."
+        conservarDesde:
+          - "│·🎲·juegos"
 
-  - nombre: "· 🗡️ plano · ceniza ·"
+  - nombre: "· 🗡️ 𝔭𝔩𝔞𝔫𝔬 · 𝔠𝔢𝔫𝔦𝔷𝔞 ·"
     acceso: rol_ic
+    conservarDesde:
+      - "· 🗡️ plano · ceniza ·"
     canales:
-      - nombre: "│·🏰·ciudadela"
+      - nombre: "│·🏰·ᴄɪᴜᴅᴀᴅᴇʟᴀ"
         tipo: texto
         acceso: rol_ic
         tema: "Distrito de piedra, murallas y tensiones de dark fantasy."
-      - nombre: "│·🍺·posada"
+        conservarDesde:
+          - "│·🏰·ciudadela"
+      - nombre: "│·🍺·ᴘᴏꜱᴀᴅᴀ"
         tipo: texto
         acceso: rol_ic
         tema: "Punto de encuentro neutral para viajeros de cualquier plano."
+        conservarDesde:
+          - "│·🍺·posada"
 
-  - nombre: "· 🛰️ plano · nexo ·"
+  - nombre: "· 🛰️ 𝔭𝔩𝔞𝔫𝔬 · 𝔫𝔢𝔵𝔬 ·"
     acceso: rol_ic
+    conservarDesde:
+      - "· 🛰️ plano · nexo ·"
     canales:
-      - nombre: "│·🌌·estacion-cero"
+      - nombre: "│·🌌·ᴇꜱᴛᴀᴄɪᴏɴ-ᴄᴇʀᴏ"
         tipo: texto
         acceso: rol_ic
         tema: "Muelle orbital de enlace entre mundos sci-fi y anime."
-      - nombre: "│·🌃·distrito-umbra"
+        conservarDesde:
+          - "│·🌌·estacion-cero"
+      - nombre: "│·🌃·ᴅɪꜱᴛʀɪᴛᴏ-ᴜᴍʙʀᴀ"
         tipo: texto
         acceso: rol_ic
         tema: "Calles de neon, contratos y zonas bajas del Nexo."
+        conservarDesde:
+          - "│·🌃·distrito-umbra"
 
-  - nombre: "· 🩸 abismo ·"
+  - nombre: "· 🩸 𝔞𝔟𝔦𝔰𝔪𝔬 ·"
     acceso: nsfw
+    conservarDesde:
+      - "· 🩸 abismo ·"
     canales:
-      - nombre: "│·🥀·rol-adulto"
+      - nombre: "│·🥀·ʀᴏʟ-ᴀᴅᴜʟᴛᴏ"
         tipo: texto
         acceso: nsfw
         nsfw: true
         tema: "Escenas de rol exclusivas para miembros verificados (+18)."
-      - nombre: "│·🔞·galeria-privada"
+        conservarDesde:
+          - "│·🥀·rol-adulto"
+      - nombre: "│·🔞·ɢᴀʟᴇʀɪᴀ-ᴘʀɪᴠᴀᴅᴀ"
         tipo: texto
         acceso: nsfw
         nsfw: true
         tema: "Material +18 exclusivo para miembros verificados."
+        conservarDesde:
+          - "│·🔞·galeria-privada"
 
-  - nombre: "· 🔒 consejo ·"
+  - nombre: "· 🔒 𝔠𝔬𝔫𝔰𝔢𝔧𝔬 ·"
     acceso: staff_privado
+    conservarDesde:
+      - "· 🔒 consejo ·"
     canales:
-      - nombre: "│·🛡️·staff"
+      - nombre: "│·🛡️·ꜱᴛᴀꜰꜰ"
         tipo: texto
         acceso: staff_privado
         tema: "Coordinacion interna del equipo de moderacion."
-      - nombre: "│·📋·logs"
+        conservarDesde:
+          - "│·🛡️·staff"
+      - nombre: "│·📋·ʟᴏɢꜱ"
         tipo: texto
         acceso: staff_privado
         tema: "Registro de eventos, moderacion y auditoria del bot."
+        conservarDesde:
+          - "│·📋·logs"
 
-  - nombre: "· 🎫 tickets ·"
+  - nombre: "· 🎫 𝔱𝔦𝔠𝔨𝔢𝔱𝔰 ·"
     acceso: staff_privado
+    conservarDesde:
+      - "· 🎫 tickets ·"
     canales: []

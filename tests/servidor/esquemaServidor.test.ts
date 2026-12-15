@@ -26,17 +26,21 @@ describe("esquemaServidor", () => {
     const estructura = cargarEstructuraServidor(ruta);
 
     expect(estructura.roles.map((rol) => rol.nombre)).toEqual([
-      "Staff",
-      "Verificado",
-      "Miembro",
-      "Bots",
+      "𝐒𝐭𝐚𝐟𝐟",
+      "𝐕𝐞𝐫𝐢𝐟𝐢𝐜𝐚𝐝𝐨",
+      "𝐌𝐢𝐞𝐦𝐛𝐫𝐨",
+      "𝐁𝐨𝐭𝐬",
     ]);
     expect(estructura.categorias).toHaveLength(9);
+    expect(estructura.roles[0]?.conservarDesde).toEqual(["Staff"]);
+    expect(estructura.categorias[0]?.conservarDesde).toEqual(["· 🕯️ umbral ·"]);
   });
 
   it("aplica valores por defecto en roles y canales", () => {
     const estructura = parsearEstructuraServidor(YAML_MINIMO_VALIDO, "prueba.yaml");
     expect(estructura.roles[0]?.mencionable).toBe(false);
+    expect(estructura.roles[0]?.conservarDesde).toEqual([]);
+    expect(estructura.categorias[0]?.conservarDesde).toEqual([]);
     expect(estructura.categorias[0]?.canales[0]?.nsfw).toBe(false);
     expect(estructura.categorias[0]?.canales[0]?.conservarDesde).toEqual([]);
   });

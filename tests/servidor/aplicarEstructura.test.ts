@@ -19,11 +19,14 @@ afterEach(() => {
 });
 
 const ESTRUCTURA_DEMO: EstructuraServidor = {
-  roles: [{ nombre: "Staff", color: "#8b1e3f", hoist: true, mencionable: false }],
+  roles: [
+    { nombre: "Staff", color: "#8b1e3f", hoist: true, mencionable: false, conservarDesde: [] },
+  ],
   categorias: [
     {
       nombre: "umbral",
       acceso: "solo_lectura",
+      conservarDesde: [],
       canales: [
         {
           nombre: "reglas",
@@ -76,9 +79,15 @@ function crearPuertoMock(tienePermisos = true): {
       llamadas.push(`rol:${rol.nombre}`);
       return "rol-1";
     }),
+    actualizarRol: vi.fn(async (entrada) => {
+      llamadas.push(`actualizar-rol:${entrada.idExistente}->${entrada.rol.nombre}`);
+    }),
     crearCategoria: vi.fn(async (cat) => {
       llamadas.push(`cat:${cat.nombre}`);
       return "cat-1";
+    }),
+    actualizarCategoria: vi.fn(async (entrada) => {
+      llamadas.push(`actualizar-cat:${entrada.idExistente}->${entrada.categoria.nombre}`);
     }),
     crearCanal: vi.fn(async (entrada) => {
       llamadas.push(`crear:${entrada.canal.nombre}`);
@@ -166,5 +175,87 @@ describe("ejecutarSincronizacion", () => {
     ]);
     expect(resultado.rutaSnapshotPosterior).toBeDefined();
     expect(readdirSync(dir)).toHaveLength(2);
+  });
+
+  it("renombra roles y categorias previas en sitio antes de actualizar y crear canales", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "bot-dc-m1-"));
+    carpetasTemporales.push(dir);
+    const { puerto, llamadas } = crearPuertoMock(true);
+    puerto.obtenerSnapshot = vi.fn(
+      async (): Promise<SnapshotServidor> => ({
+        guildId: "g-1",
+        guildNombre: "Pruebas",
+        capturadoEn: "2026-12-14T20:00:00.000Z",
+        roles: [
+          {
+            id: "r-old",
+            nombre: "Staff Viejo",
+            color: "#000000",
+            hoist: false,
+            mencionable: false,
+          },
+        ],
+        canales: [
+          {
+            id: "cat-old",
+            nombre: "umbral-viejo",
+            tipo: "categoria",
+            categoriaId: null,
+            tema: null,
+            nsfw: false,
+          },
+          {
+            id: "c-gen",
+            nombre: "general",
+            tipo: "texto",
+            categoriaId: "cat-old",
+            tema: null,
+            nsfw: false,
+          },
+        ],
+      }),
+    );
+
+    const estructuraMigracion: EstructuraServidor = {
+      roles: [
+        {
+          nombre: "𝐒𝐭𝐚𝐟𝐟",
+          color: "#8b1e3f",
+          hoist: true,
+          mencionable: false,
+          conservarDesde: ["Staff Viejo"],
+        },
+      ],
+      categorias: [
+        {
+          nombre: "𝔲𝔪𝔟𝔯𝔞𝔩",
+          acceso: "solo_lectura",
+          conservarDesde: ["umbral-viejo"],
+          canales: [
+            {
+              nombre: "ɢᴇɴᴇʀᴀʟ",
+              tipo: "texto",
+              acceso: "comunidad",
+              nsfw: false,
+              conservarDesde: ["general"],
+            },
+          ],
+        },
+      ],
+    };
+
+    await ejecutarSincronizacion({
+      modo: "apply",
+      estructura: estructuraMigracion,
+      puerto,
+      logger: crearLogger("error", () => {}),
+      directorioSnapshots: dir,
+    });
+
+    expect(llamadas).toEqual([
+      "actualizar-rol:r-old->𝐒𝐭𝐚𝐟𝐟",
+      "actualizar-cat:cat-old->𝔲𝔪𝔟𝔯𝔞𝔩",
+      "actualizar:c-gen->ɢᴇɴᴇʀᴀʟ",
+    ]);
   });
 });

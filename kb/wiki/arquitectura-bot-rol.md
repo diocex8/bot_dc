@@ -93,6 +93,7 @@ La base vive en `datos/`, fuera de carpetas sincronizadas con la nube y fuera de
 ## 7. Configuración
 
 - Personajes y estructura del servidor en YAML versionado, validado con Zod al cargar (`D-06`).
+- Regla tipográfica de Discord (`M1+`): categorías en Fraktur (`𝔪𝔢𝔯𝔠𝔞𝔡𝔬`), canales en Small Caps (`ᴍᴇʀᴄᴀᴅᴏ`) y roles en Serif Bold (`𝐒𝐭𝐚𝐟𝐟`). El código resuelve roles normalizando con `NFKD` (`normalizarClaveSemantica`).
 - Secretos solo en `.env` o en el gestor del hosting.
 - Ningún ID de canal, rol o servidor hardcodeado.
 

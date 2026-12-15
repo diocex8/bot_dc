@@ -74,4 +74,4 @@
 
 ## 9. Aprobacion
 
-- **Dueno:** aprobado el 2026-12-14 (estetica A — Umbral Fracturado, rol `Verificado` sin `+18`, conservar canales existentes, zona NSFW, soporte para bot de tickets externo).
+- **Dueno:** aprobado el 2026-12-14 (estetica A — Umbral Fracturado, rol `Verificado` sin `+18`, conservar canales existentes, zona NSFW, soporte para bot de tickets externo, regla tipografica Fraktur en categorias / Small Caps en canales / Serif Bold en roles).
