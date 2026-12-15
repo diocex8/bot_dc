@@ -1,7 +1,7 @@
 # PLANNING — Bot de Rol para Discord
 
-> **Fecha:** 14-Dic-2026 · **Estado:** diseño cerrado, stack confirmado; `M0` pendiente de ejecución.
-> **Producto:** bot de roleplay con IA que convive con Tupperbox, UnbelievaBoat y Zira en un servidor en español.
+> **Fecha:** 14-Dic-2026 · **Estado:** `M0`, `M1` y documentación de ecosistema `M1.5` completados; siguiente fase: aplicar al servidor real y `M2` (personajes).
+> **Producto:** bot de roleplay con IA (`NPR`) que convive con **Tupperbox**, **UnbelievaBoat**, **Zira**, **Tickets.bot**, **Carl-bot** y **Nekotina** en un servidor en español.
 > **Fuente canónica de decisiones:** §7 de este archivo y `kb/output/2026-12-14-diseno-maestro-bot-rol.md`.
 
 ---
@@ -14,7 +14,7 @@ Construir un bot que haga que el rol se sienta vivo:
 2. **Inmersión:** la respuesta aparece con el nombre y avatar del personaje mediante un webhook del canal.
 3. **Memoria útil:** recuerda lo relevante por personaje y por escena, sin crecer sin control.
 4. **Coste controlado:** solo responde cuando se le invoca; límites por usuario y por día.
-5. **Convivencia:** no reemplaza Tupperbox, UnbelievaBoat ni Zira; los complementa.
+5. **Convivencia:** no reemplaza Tupperbox, UnbelievaBoat, Zira, Tickets.bot, Carl-bot ni Nekotina; los complementa.
 6. **Servidor cuidado:** categorías, canales decorados, roles y permisos coherentes.
 
 ### No-goals (hoy)
@@ -131,7 +131,7 @@ El esquema completo y el límite técnico de Tupperbox están en `kb/output/2026
 
 | ID | Decisión cerrada | Razón y criterio técnico |
 |---|---|---|
-| **D-00** | Convivencia con Tupperbox, UnbelievaBoat y Zira | El bot es solo roleplay; evita duplicar economía, juegos y autoroles. |
+| **D-00** | Convivencia con Tupperbox, UnbelievaBoat, Zira, Tickets.bot, Carl-bot y Nekotina (sin economía duplicada) | El bot `NPR` es solo roleplay; evita duplicar economía, autoroles, tickets, logs y entretenimiento social. |
 | **D-01** | Stack **Node.js 24 + TypeScript 7 + `discord.js@14.28.1` + Vitest 5 + Biome 2 + tsx + dotenv** | Ecosistema Discord maduro, tipado estricto y reutilizable en el panel web de `M7`. |
 | **D-02** | **1 único webhook gestionado por canal** + `webhook.send({ username, avatarURL })` | Discord impone **15 webhooks por canal** (error `30007`), cupo compartido con Tupperbox. Un webhook por personaje colapsa; editar avatar por turno genera rate limits. |
 | **D-03** | **Avatares en `assets/personajes/` servidos vía HTTPS público estable (`ASSETS_BASE_URL`)** | `avatarURL` solo acepta HTTP(S) pública, no archivos locales ni `base64`. Nunca URLs firmadas de adjuntos (caducan). |

@@ -214,4 +214,33 @@ describe("planificarCambios", () => {
     expect(plan.canalesAActualizar).toHaveLength(5);
     expect(plan.canalesACrear).toHaveLength(17);
   });
+
+  it("migra la categoria mercado de moneda a diamante sin duplicarla", () => {
+    const estructura = cargarConfigReal();
+    const plan = planificarCambios(estructura, {
+      guildId: "g1",
+      guildNombre: "Pruebas",
+      capturadoEn: "2026-12-15T00:15:00.000Z",
+      roles: [],
+      canales: [
+        {
+          id: "cat-mercado",
+          nombre: "· 🪙 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·",
+          tipo: "categoria",
+          categoriaId: null,
+          tema: null,
+          nsfw: false,
+        },
+      ],
+    });
+
+    expect(plan.categoriasAActualizar).toEqual([
+      expect.objectContaining({
+        idExistente: "cat-mercado",
+        nombreAnterior: "· 🪙 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·",
+        categoria: expect.objectContaining({ nombre: "· 💎 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·" }),
+      }),
+    ]);
+    expect(plan.categoriasACrear).toHaveLength(8);
+  });
 });
