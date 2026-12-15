@@ -14,11 +14,13 @@
 | Fecha | |
 | Estado | borrador / en revisión / aprobado |
 
-## 2. Problema y objetivo
+## 2. Problema, Outcome y objetivo (ODD)
 
 - **Problema:** ¿qué duele hoy?
-- **Objetivo:** ¿qué resultado observable cambia?
-- **Por qué ahora:** ¿qué lo hace prioritario?
+- **Outcome observable:** ¿qué resultado medible cambia para el usuario, el servidor o el sistema?
+- **Hipótesis / Por qué ahora:** ¿por qué este Outcome resuelve el problema hoy?
+- **Señal verificable de éxito:** ¿qué test, métrica o comportamiento en Discord demuestra que el Outcome se cumplió?
+- **Anti-outcomes:** ¿qué resultado sería un fracaso aunque el código compile?
 
 ## 3. Usuarios y contexto
 

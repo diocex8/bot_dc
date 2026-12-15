@@ -1,15 +1,27 @@
 # AGENTS.md — Reglas de trabajo del proyecto (Bot de Rol · Discord)
 
 > Archivo **vivo**: se actualiza cuando cambia una regla, se descubre un error repetible o se cierra una fase.
-> Última actualización: 2026-12-14 (higiene documental y de skills, rama `chore/higiene-docs-skills`).
+> Última actualización: 2026-12-14 (metodología ODD integral en planning, integraciones, features y subagentes, rama `chore/reglas-odd`).
 
-## 1. Comunicación y alcance
+## 1. Comunicación, alcance y ODD
 
 - `token-efficiency` por defecto: respuestas al grano, tablas y listas, sin relleno.
 - **La brevedad aplica a la respuesta, no al prompt.** Un prompt ambiguo cuesta más tokens que uno claro. Nunca recortar contexto, criterios o restricciones para "ahorrar".
 - Un prompt = una rama = un alcance = una fase. Si el alcance crece, se abre otro ticket.
 - Nunca sacrificar precisión técnica ni seguridad por brevedad.
 - Prohibido afirmar "verde", "corregido" o "listo" sin el comando y su salida real.
+
+### 1.1 Metodología ODD — Outcome-Driven Development (integral)
+
+Todo planning, integración, feature y delegación a subagentes se rige por **resultados observables (Outcomes)**, no por listas de archivos o tareas técnicas (Outputs). Ver guía completa en `kb/wiki/metodologia-odd.md`.
+
+1. **Outcome primero:** antes de diseñar o escribir código, definir explícitamente: **Outcome observable** (qué cambia para el jugador, staff o sistema), **Hipótesis / Porqué**, **Señal verificable** (comando, test o comportamiento medible en Discord) y **Anti-outcomes** (qué sería un fracaso aunque el código compile).
+2. **Integraciones y features guiadas por Outcome:** cada integración externa (Discord API, YAML/Zod, `node:sqlite`, Gemini/OpenRouter, Tupperbox, UnbelievaBoat, Zira, bot de tickets) debe justificar el Outcome que habilita, declarar su fallback ante fallo y verificarse por comportamiento observable en TDD.
+3. **Protocolo ODD para orquestador y subagentes (incluyendo OpenCode y subagentes internos):**
+   - **Brief obligatorio:** toda delegación incluye `Outcome esperado`, `Alcance permitido`, `Restricciones / Anti-outcomes` y `Evidencia verificable requerida`.
+   - **Separación de roles:** subagentes lectores/auditores no editan código; subagentes implementadores no cierran decisiones de arquitectura o negocio abiertas.
+   - **Aceptación por evidencia:** el orquestador solo da por válido el trabajo de un subagente si su reporte demuestra el Outcome con evidencia literal y no dispara ningún anti-outcome.
+   - **Parada por desviación:** si el subagente detecta que el plan no alcanza el Outcome o requiere cambiar arquitectura/seguridad, se detiene y devuelve evidencia al orquestador sin improvisar.
 
 ## 2. Stack cerrado
 
@@ -205,10 +217,10 @@ EJEMPLO (si aplica): <entrada → salida esperada; y un anti-ejemplo>
 Ningún cambio está terminado si falta:
 
 1. Entrada en `kb/raw/` del trabajo realizado.
-2. Entregable en `kb/output/` con evidencia de tests.
+2. Entregable en `kb/output/` con evidencia de tests y comparación explícita **Outcome prometido vs Outcome verificado**.
 3. `kb/wiki/` actualizado si cambió una regla o se validó conocimiento nuevo.
 4. `kb/wiki/errores-conocidos.md` actualizado si hubo un error repetible.
-5. Ticket movido a `tickets/done/` con rama, commit y tests.
+5. Ticket movido a `tickets/done/` con rama, commit, tests y evidencia del Outcome alcanzado.
 6. `AGENTS.md` actualizado si cambió una regla del proyecto.
 
 ## 10. Comandos del proyecto

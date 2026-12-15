@@ -25,8 +25,14 @@ ideas      en curso     terminado y verificado
 - **Estado:** backlog | hacer | done
 - **Depende de:** —
 
-## Objetivo
-Resultado observable en 1–3 líneas.
+## Outcome observable (ODD)
+Qué resultado medible cambia para el jugador, staff o sistema (no listar archivos).
+
+## Señal de verificación
+Comando, test o comportamiento en vivo que demuestra el Outcome.
+
+## Anti-outcome
+Qué sería un fracaso aunque compile o pasen tests parciales.
 
 ## Alcance
 - [ ] ...
