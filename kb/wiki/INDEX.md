@@ -6,6 +6,7 @@
 
 ## Entradas de wiki validadas
 - [[wiki/arquitectura-bot-rol]] — Capas, webhook único por canal, identidad por `interaction.user.id`, separación de memoria pública/privada y camino a `M7`.
+- [[wiki/metodologia-odd]] — Metodología ODD (Outcome-Driven Development) integral para planning, integraciones, features y subagentes.
 - [[wiki/errores-conocidos]] — Trampas de Discord, SQLite, secretos, memoria y seguridad de LLM que no se deben repetir.
 - [[wiki/reglas-prompting]] — Reglas de prompting para agentes y para el prompt de personaje en tiempo de ejecución.
 
@@ -18,6 +19,7 @@
 - [[raw/2026-12-14-auditoria-inicial]] — Hallazgos, correcciones y decisiones de limpieza de la rama `chore/higiene-docs-skills`.
 - [[raw/2026-12-14-sesion-m0]] — Hallazgos técnicos durante la ejecución de `M0`.
 - [[raw/2026-12-14-sesion-m1]] — Hallazgos técnicos de `M1` (estética Umbral Fracturado, `discord.js` color hex y permisos del bot).
+- [[raw/2026-12-14-reglas-odd]] — Adopción de la metodología ODD (Outcome-Driven Development) integral.
 
 ## Ideas a futuro (raw/)
 - Economía y juegos: se configuran sobre UnbelievaBoat, no se programan (decisión de convivencia).

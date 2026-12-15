@@ -14,6 +14,13 @@
 
 Si falta un dato que cambia arquitectura, seguridad, alcance o negocio: **preguntar al dueño antes de escribir código**.
 
+## 1.1 Metodología ODD (Outcome-Driven Development)
+
+- **Outcome antes que código:** confirma el `Outcome esperado`, la `Señal verificable` y los `Anti-outcomes` antes de crear o editar archivos.
+- **Prueba observable:** escribe primero tests rojos sobre el comportamiento del Outcome y sus casos borde; no valides solo por compilación.
+- **Contrato de subagentes y OpenCode:** no cierres decisiones abiertas por tu cuenta; si el plan no alcanza el Outcome o exige cambiar arquitectura/seguridad, detente y reporta evidencia.
+- **Cierre con evidencia:** ningún entregable se da por completo sin comparar **Outcome prometido vs Outcome verificado** con salidas literales.
+
 ## 2. Stack cerrado
 
 Node.js 24 + TypeScript 7.0.2 + `discord.js` 14.28.1 + `node:sqlite` + Vitest 5.1.2 + Biome 2.6.11 + tsx 4.23.16 + dotenv 18.0.10.
@@ -59,5 +66,5 @@ Node.js 24 + TypeScript 7.0.2 + `discord.js` 14.28.1 + `node:sqlite` + Vitest 5.
 
 1. `git status --short` limpio o explicado.
 2. Actualizar `kb/raw/`, `kb/output/` y `kb/wiki/` según corresponda.
-3. Mover el ticket a `tickets/done/` solo con evidencia.
-4. Reportar: qué cambió, por qué, verificación literal y dudas abiertas.
+3. Mover el ticket a `tickets/done/` solo con evidencia del Outcome alcanzado.
+4. Reportar: Outcome verificado vs prometido, qué cambió, por qué, verificación literal y dudas abiertas.
