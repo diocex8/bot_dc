@@ -56,7 +56,8 @@ Antes de dar por válido cualquier módulo, debe superar:
 
 ### Estilo obligatorio
 
-- **Cero emojis** en código, logs, mensajes de commit, nombres de rama y salida de CLI. La decoración con emojis solo existe en los canales de Discord (`M1`).
+- **Cero emojis** en código, logs, mensajes de commit, nombres de rama y salida de CLI. La decoración con emojis y tipografías Unicode solo existe en la configuración de Discord (`config/servidor.yaml`, `M1+`).
+- **Tipografía oficial de Discord (`M1+`):** las categorías usan **Fraktur** (`· 🪙 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·`), los canales usan **Small Caps** (`│·💰·ᴇᴄᴏɴᴏᴍɪᴀ`) y los roles usan **Serif Bold** (`𝐒𝐭𝐚𝐟𝐟`). Todo código que resuelva roles o nombres desde Discord debe normalizar con `NFKD` (`normalizarClaveSemantica`) para no acoplarse al estilo visual.
 - **Comentarios solo para explicar el porqué**, nunca el qué. Si el código necesita un comentario para explicar qué hace, se renombra o se reescribe.
 - Prohibido `console.log` en `src/`: se usa el logger estructurado.
 - Sin código muerto, sin `TODO` sin ticket asociado, sin abstracciones prematuras.

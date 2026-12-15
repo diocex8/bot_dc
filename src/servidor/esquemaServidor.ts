@@ -19,6 +19,7 @@ const esquemaRol = z.strictObject({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Color debe ser hexadecimal #RRGGBB"),
   hoist: z.boolean().default(false),
   mencionable: z.boolean().default(false),
+  conservarDesde: z.array(z.string().trim().min(1)).default([]),
 });
 
 const esquemaCanal = z.strictObject({
@@ -33,6 +34,7 @@ const esquemaCanal = z.strictObject({
 const esquemaCategoria = z.strictObject({
   nombre: z.string().trim().min(1).max(100),
   acceso: z.enum(PERFILES_ACCESO),
+  conservarDesde: z.array(z.string().trim().min(1)).default([]),
   canales: z.array(esquemaCanal).default([]),
 });
 
