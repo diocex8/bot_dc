@@ -120,9 +120,10 @@ categorias:
           - "│·🔊·general"
           - general
 
-  - nombre: "· 🪙 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·"
+  - nombre: "· 💎 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·"
     acceso: comunidad
     conservarDesde:
+      - "· 🪙 𝔪𝔢𝔯𝔠𝔞𝔡𝔬 ·"
       - "· 🪙 mercado ·"
     canales:
       - nombre: "│·💰·ᴇᴄᴏɴᴏᴍɪᴀ"

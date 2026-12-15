@@ -39,5 +39,5 @@ Definir la estructura declarativa del servidor en `config/servidor.yaml` (esteti
 - Rama: `feature/m1-estructura-servidor`
 - Commit: mergeado en `main` (`Merge branch 'feature/m1-estructura-servidor' into main`)
 - Tests: `npm run typecheck`, `npm run lint` (34 archivos, 0 errores), `npm test` (14 archivos, 49 tests en verde), `npm audit --omit=dev` (0 vulnerabilidades)
-- Prueba en vivo: pendiente de ejecucion por el dueno con `npm run server:dry-run` y `npm run server:apply`
+- Prueba en vivo: aprobada en guild `1582178732129386599` (`server:apply` = 34 cambios sin `Administrator`; `server:dry-run` posterior = `Cambios totales: 0`, 22 canales sin cambios)
 - Entregable kb: `kb/output/2026-12-14-sesion-m1.md`
